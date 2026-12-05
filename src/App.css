@@ -65,7 +65,7 @@ body,
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: clamp(10px, 1.8vh, 18px);
+  gap: clamp(8px, 1.5vh, 15px);
 }
 
 /* Header */
@@ -75,7 +75,7 @@ body,
 
 .game-title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 2.15rem);
+  font-size: clamp(1.5rem, 3.8vw, 2.05rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -83,10 +83,94 @@ body,
 }
 
 .game-subtitle {
-  margin-top: 4px;
-  font-size: 0.85rem;
+  margin-top: 3px;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-secondary);
+}
+
+/* Mode & Difficulty Selector */
+.mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.segmented-control,
+.difficulty-control {
+  display: grid;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.85);
+  border: 1px solid var(--border-subtle);
+}
+
+.segmented-control {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.difficulty-control {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.segment-btn,
+.diff-btn {
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.segment-btn {
+  height: 32px;
+  font-size: 0.85rem;
+}
+
+.diff-btn {
+  height: 28px;
+  font-size: 0.78rem;
+}
+
+.segment-btn:hover:not(.segment-btn--active),
+.diff-btn:hover:not(.diff-btn--active) {
+  color: var(--text-primary);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.segment-btn:focus-visible,
+.diff-btn:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 1px;
+}
+
+.segment-btn--active {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+
+.diff-btn--easy.diff-btn--active {
+  background: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.45);
+}
+
+.diff-btn--medium.diff-btn--active {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45);
+}
+
+.diff-btn--hard.diff-btn--active {
+  background: rgba(251, 113, 133, 0.16);
+  color: #fecdd3;
+  box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.45);
 }
 
 /* SVG Marks (base rules before size modifiers) */
@@ -304,7 +388,7 @@ body,
 /* Board */
 .board-wrapper {
   width: 100%;
-  max-width: min(380px, 48dvh);
+  max-width: min(360px, 41dvh);
   align-self: center;
   padding: clamp(10px, 2.5vw, 14px);
   border-radius: 22px;

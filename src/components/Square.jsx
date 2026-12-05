@@ -10,12 +10,13 @@ function Square({
   isWinning,
   isDimmed,
   isGameOver,
+  isBoardLocked,
   onClick,
 }) {
   const row = Math.floor(index / 3) + 1;
   const col = (index % 3) + 1;
   const isOccupied = value !== null;
-  const isDisabled = isOccupied || isGameOver;
+  const isDisabled = isOccupied || isGameOver || isBoardLocked;
 
   const stateClasses = [
     'square',
@@ -42,7 +43,7 @@ function Square({
       {value ? (
         <MarkIcon player={value} animate />
       ) : (
-        !isGameOver && (
+        !isDisabled && (
           <span className="square-preview" aria-hidden="true">
             <MarkIcon player={currentPlayer} />
           </span>

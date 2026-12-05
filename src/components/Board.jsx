@@ -23,7 +23,15 @@ function getWinLineCoords(line) {
 /**
  * 3x3 interactive game board with winning-line highlight overlay.
  */
-function Board({ board, currentPlayer, winningLine, winner, isDraw, onSquareClick }) {
+function Board({
+  board,
+  currentPlayer,
+  winningLine,
+  winner,
+  isDraw,
+  isBoardLocked,
+  onSquareClick,
+}) {
   const isGameOver = Boolean(winner) || isDraw;
   const winCoords = getWinLineCoords(winningLine);
 
@@ -45,6 +53,7 @@ function Board({ board, currentPlayer, winningLine, winner, isDraw, onSquareClic
               isWinning={isWinning}
               isDimmed={isDimmed}
               isGameOver={isGameOver}
+              isBoardLocked={isBoardLocked}
               onClick={() => onSquareClick(index)}
             />
           );
